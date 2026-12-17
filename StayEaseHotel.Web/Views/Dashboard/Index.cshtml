@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="mb-4">Hotel Dashboard</h1>
+<div class="row g-3">
+ @foreach (var item in new[] {
+    (Label:"Total Rooms", Value:ViewBag.RoomCount),
+    (Label:"Available Rooms", Value:ViewBag.AvailableCount),
+    (Label:"Reservations", Value:ViewBag.ReservationCount),
+    (Label:"Occupied Rooms", Value:ViewBag.OccupiedCount) })
+ {
+  <div class="col-md-3"><div class="card stat-card shadow-sm"><div class="card-body">
+   <div class="text-muted">@item.Label</div><div class="display-6 fw-bold">@item.Value</div>
+  </div></div></div>
+ }
+</div>
+<div class="mt-4"><a class="btn btn-primary me-2" asp-controller="Rooms" asp-action="Index">Manage Rooms</a>
+<a class="btn btn-outline-primary" asp-controller="Reservations" asp-action="Index">Manage Reservations</a></div>

@@ -1,0 +1,12 @@
+@model Reservation
+@{ ViewData["Title"] = "Create Reservation"; }
+<h1>Create Reservation</h1>
+<div asp-validation-summary="All" class="text-danger" data-testid="reservation-validation"></div>
+<form method="post" asp-action="Create" class="card card-body" style="max-width:650px">
+ @Html.AntiForgeryToken()
+ <div class="mb-3"><label asp-for="GuestName" class="form-label"></label><input asp-for="GuestName" class="form-control" data-testid="guest-name" /><span asp-validation-for="GuestName" class="text-danger"></span></div>
+ <div class="mb-3"><label asp-for="RoomNumber" class="form-label"></label><select asp-for="RoomNumber" class="form-select" data-testid="reservation-room"><option value="">Select room</option>@foreach (var room in ViewBag.Rooms) { <option value="@room.RoomNumber">@room.RoomNumber - @room.RoomType - @room.Rate</option> }</select><span asp-validation-for="RoomNumber" class="text-danger"></span></div>
+ <div class="mb-3"><label asp-for="CheckIn" class="form-label"></label><input asp-for="CheckIn" type="date" class="form-control" data-testid="checkin-date" /><span asp-validation-for="CheckIn" class="text-danger"></span></div>
+ <div class="mb-3"><label asp-for="CheckOut" class="form-label"></label><input asp-for="CheckOut" type="date" class="form-control" data-testid="checkout-date" /><span asp-validation-for="CheckOut" class="text-danger"></span></div>
+ <button class="btn btn-primary" type="submit" data-testid="save-reservation">Create Reservation</button>
+</form>

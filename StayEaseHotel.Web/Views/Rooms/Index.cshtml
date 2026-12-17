@@ -1,0 +1,9 @@
+@model IEnumerable<Room>
+@{ ViewData["Title"] = "Rooms"; }
+<div class="d-flex justify-content-between mb-3"><h1>Room Management</h1>
+<a class="btn btn-primary" asp-action="Create" data-testid="add-room">Add Room</a></div>
+<table class="table table-striped" data-testid="rooms-table">
+<thead><tr><th>Room Number</th><th>Type</th><th>Rate</th><th>Status</th></tr></thead>
+<tbody>
+@foreach (var room in Model) { <tr><td>@room.RoomNumber</td><td>@room.RoomType</td><td>@room.Rate.ToString("0.00")</td><td>@room.Status</td></tr> }
+</tbody></table>

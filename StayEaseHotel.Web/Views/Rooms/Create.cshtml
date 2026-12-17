@@ -1,0 +1,11 @@
+@model Room
+@{ ViewData["Title"] = "Register Room"; }
+<h1>Register Room</h1>
+<div asp-validation-summary="All" class="text-danger" data-testid="validation"></div>
+<form method="post" asp-action="Create" class="card card-body" style="max-width:600px">
+ @Html.AntiForgeryToken()
+ <div class="mb-3"><label asp-for="RoomNumber" class="form-label"></label><input asp-for="RoomNumber" class="form-control" data-testid="room-number" /><span asp-validation-for="RoomNumber" class="text-danger"></span></div>
+ <div class="mb-3"><label asp-for="RoomType" class="form-label"></label><select asp-for="RoomType" class="form-select" data-testid="room-type"><option value="">Select type</option><option>Single</option><option>Double</option><option>Deluxe</option><option>Suite</option></select><span asp-validation-for="RoomType" class="text-danger"></span></div>
+ <div class="mb-3"><label asp-for="Rate" class="form-label"></label><input asp-for="Rate" class="form-control" data-testid="room-rate" /><span asp-validation-for="Rate" class="text-danger"></span></div>
+ <button class="btn btn-primary" type="submit" data-testid="save-room">Save Room</button>
+</form>

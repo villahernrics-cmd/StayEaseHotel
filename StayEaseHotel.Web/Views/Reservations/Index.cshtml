@@ -1,0 +1,22 @@
+@model IEnumerable<Reservation>
+@{ ViewData["Title"] = "Reservations"; }
+<div class="d-flex justify-content-between mb-3"><h1>Reservations</h1><a class="btn btn-primary" asp-action="Create" data-testid="new-reservation">New Reservation</a></div>
+<form method="get" class="row g-2 mb-3">
+ <div class="col-md-5"><input class="form-control" name="guestName" value="@ViewBag.GuestName" placeholder="Search guest name" data-testid="guest-search" /></div>
+ <div class="col-md-4"><select class="form-select" name="status" data-testid="status-search"><option value="">All statuses</option>
+ @foreach (var s in new[] {"Confirmed","Checked-In","Checked-Out","Cancelled"}) { <option value="@s" selected="@(ViewBag.Status == s)">@s</option> }
+ </select></div>
+ <div class="col-auto"><button class="btn btn-outline-primary" type="submit" data-testid="search-submit">Search</button></div>
+ <div class="col-auto"><a class="btn btn-outline-secondary" asp-action="Index" data-testid="clear-search">Clear</a></div>
+</form>
+<table class="table table-striped" data-testid="reservations-table">
+<thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach (var r in Model) {
+<tr data-reservation-id="@r.Id"><td>@r.Id</td><td>@r.GuestName</td><td>@r.RoomNumber</td><td>@r.CheckIn.ToString("yyyy-MM-dd")</td><td>@r.CheckOut.ToString("yyyy-MM-dd")</td><td>@r.Total.ToString("0.00")</td><td class="reservation-status">@r.Status</td><td>
+@if (r.Status == "Confirmed") { <form asp-action="CheckIn" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@r.Id" /><button class="btn btn-sm btn-success" type="submit">Check In</button></form> }
+@if (r.Status == "Checked-In") { <form asp-action="CheckOut" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@r.Id" /><button class="btn btn-sm btn-warning" type="submit">Check Out</button></form> }
+</td></tr>
+}
+</tbody></table>
+@if (!Model.Any()) { <p data-testid="no-results">No reservations found.</p> }
